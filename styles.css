@@ -44,7 +44,7 @@ a { color: inherit; }
 }
 
 .hero__character {
-  position: fixed;
+  position: absolute;
   z-index: 9999;
   right: clamp(0px, 1.5vw, 24px);
   top: 50%;
@@ -52,7 +52,7 @@ a { color: inherit; }
   transform: translateY(-50%);
   width: min(52vw, 680px);
   height: auto;
-  max-height: 94vh;
+  max-height: 92%;
   object-fit: contain;
   object-position: center;
   image-rendering: pixelated;
@@ -355,7 +355,7 @@ a { color: inherit; }
   .hero__content { margin-top: 35px; }
   .hero__lead { font-size: 21px; width: 340px; }
   .hero__about { margin-top: 105px; width: 350px; font-size: 14px; }
-  .hero__character { right: clamp(0px, 1.5vw, 24px); top: 50%; bottom: auto; transform: translateY(-50%); width: min(52vw, 680px); height: auto; max-height: 94vh; object-position: center; }
+  .hero__character { right: 0; top: 50%; bottom: auto; transform: translateY(-50%); width: min(52vw, 680px); height: auto; max-height: 92%; object-position: center; }
   .install { min-height: 760px; padding-top: 66px; }
   .steps { gap: 39px; }
 }
@@ -367,9 +367,9 @@ a { color: inherit; }
   }
   .hero__background { background-position: 56% center; }
   .hero__character {
-    width: min(88vw, 560px);
+    width: min(76vw, 480px);
     height: auto;
-    max-height: 84vh;
+    max-height: 84%;
     right: -2%;
     top: 50%;
     bottom: auto;
@@ -446,7 +446,7 @@ a { color: inherit; }
   .hero__content { margin-top: 26px; }
   .hero__lead { width: 58%; max-width: 270px; font-size: 14px; }
   .hero__lead--second { margin-top: 16px; }
-  .hero__character { width: min(94vw, 520px); height: auto; right: -2%; top: 50%; bottom: auto; transform: translateY(-50%); object-position: center; max-height: 78vh; opacity: .96; }
+  .hero__character { width: min(84vw, 420px); height: auto; right: -8%; top: 50%; bottom: auto; transform: translateY(-50%); object-position: center; max-height: 78%; opacity: .94; }
   .hero__about { position: relative; z-index: 1; width: 61%; margin-top: 82px; font-size: 9px; }
   .hero__actions { position: relative; z-index: 1; margin-top: 30px; }
   .image-button { font-size: 12px; }
