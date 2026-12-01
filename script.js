@@ -198,8 +198,7 @@
     steve.addEventListener('keydown', (event) => {
       if ((event.key === 'Enter' || event.key === ' ') && !event.repeat) {
         event.preventDefault();
-        const bounds = steve.getBoundingClientRect();
-        releaseDiamonds(bounds.left + bounds.width * .68, bounds.top + bounds.height * .43);
+        steve.click();
       }
     });
   }
