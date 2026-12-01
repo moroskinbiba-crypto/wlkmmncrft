@@ -21,22 +21,59 @@
   const hint = serverAddress?.querySelector('.server-address__hint');
 
   if (serverAddress && serverText) {
+    const legacyCopy = (value) => {
+      const field = document.createElement('textarea');
+      field.value = value;
+      field.setAttribute('readonly', '');
+      field.setAttribute('aria-hidden', 'true');
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      field.style.pointerEvents = 'none';
+      document.body.appendChild(field);
+      field.select();
+
+      let copied = false;
+      try {
+        copied = document.execCommand('copy');
+      } catch {
+        copied = false;
+      } finally {
+        field.remove();
+      }
+      return copied;
+    };
+
     serverAddress.addEventListener('click', async (event) => {
       event.preventDefault();
       const value = serverText.textContent.trim();
+      let copied = false;
+
       try {
-        await navigator.clipboard.writeText(value);
-        if (hint) hint.textContent = 'IP скопирован!';
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(value);
+          copied = true;
+        } else {
+          copied = legacyCopy(value);
+        }
       } catch {
-        // Clipboard API может быть недоступен на HTTP или в старом браузере.
-        if (hint) hint.textContent = value;
+        copied = legacyCopy(value);
       }
+
       if (hint) {
+        hint.textContent = copied ? 'IP скопирован!' : `IP сервера: ${value}`;
         hint.style.opacity = '1';
         window.setTimeout(() => {
           hint.style.opacity = '';
           hint.textContent = 'Нажмите, чтобы скопировать IP';
-        }, 1800);
+        }, 2200);
+      }
+    });
+
+    // Пробел активирует ссылку так же, как кнопку.
+    serverAddress.addEventListener('keydown', (event) => {
+      if (event.key === ' ') {
+        event.preventDefault();
+        serverAddress.click();
       }
     });
   }
